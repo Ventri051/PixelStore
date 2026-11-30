@@ -3,36 +3,28 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="PixelStore.DungeonDetailPage"
-    Title="Dungeon Explorer">
+    Title="Armor">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout Padding="20" Spacing="20">
 
-            <Image Source="dungeon.png"
-                   HeightRequest="200"
-                   Aspect="AspectFit" />
-
-            <Label Text="Dungeon Explorer"
-                   FontSize="28"
+            <Label Text="Armor"
+                   FontSize="30"
                    FontAttributes="Bold" />
 
-            <Label Text="$14.99"
-                   FontSize="22" />
+            <Label Text="Wood Armor" FontSize="24" />
+            <Label Text="Defense: 5" />
+            <Label Text="Basic armor made from wood." />
 
-            <Label Text="In Stock"
-                   TextColor="Green" />
+            <Label Text="Lava Armor" FontSize="24" />
+            <Label Text="Defense: 15" />
+            <Label Text="Armor made from volcanic materials." />
 
-            <Label Text="Explore dangerous dungeons and collect treasure." />
-
-            <Entry x:Name="quantityEntry"
-                   Placeholder="Enter quantity"
-                   Keyboard="Numeric" />
-
-            <Button Text="Add to Cart"
-                    Clicked="OnAddToCartClicked" />
-
-            <Label x:Name="messageLabel" />
+            <Label Text="Ice Armor" FontSize="24" />
+            <Label Text="Defense: 10" />
+            <Label Text="Armor made from frozen materials." />
 
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>

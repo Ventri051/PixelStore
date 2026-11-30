@@ -3,36 +3,28 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="PixelStore.SpaceDetailPage"
-    Title="Space Survivor">
+    Title="Biomes">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout Padding="20" Spacing="20">
 
-            <Image Source="space.png"
-                   HeightRequest="200"
-                   Aspect="AspectFit" />
-
-            <Label Text="Space Survivor"
-                   FontSize="28"
+            <Label Text="Biomes"
+                   FontSize="30"
                    FontAttributes="Bold" />
 
-            <Label Text="$24.99"
-                   FontSize="22" />
+            <Label Text="Forest" FontSize="24" />
+            <Label Text="Resources: Oak Wood" />
+            <Label Text="A forest filled with trees." />
 
-            <Label Text="In Stock"
-                   TextColor="Green" />
+            <Label Text="Volcanic Biome" FontSize="24" />
+            <Label Text="Resources: Lava Wood" />
+            <Label Text="A dangerous volcanic environment." />
 
-            <Label Text="Survive on distant planets and explore space." />
-
-            <Entry x:Name="quantityEntry"
-                   Placeholder="Enter quantity"
-                   Keyboard="Numeric" />
-
-            <Button Text="Add to Cart"
-                    Clicked="OnAddToCartClicked" />
-
-            <Label x:Name="messageLabel" />
+            <Label Text="Ice Biome" FontSize="24" />
+            <Label Text="Resources: Ice Wood" />
+            <Label Text="A frozen environment covered in snow." />
 
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>

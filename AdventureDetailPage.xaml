@@ -3,36 +3,31 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="PixelStore.AdventureDetailPage"
-    Title="Adventure Quest">
+    Title="Upgrades">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout Padding="20" Spacing="20">
 
-            <Image Source="adventure.png"
-                   HeightRequest="200"
-                   Aspect="AspectFit" />
-
-            <Label Text="Adventure Quest"
-                   FontSize="28"
+            <Label Text="Upgrades"
+                   FontSize="30"
                    FontAttributes="Bold" />
 
-            <Label Text="$19.99"
-                   FontSize="22" />
+            <Label Text="Upgrade 1" FontSize="24" />
+            <Label Text="Cost: 10 Wood" />
+            <Label Text="Effect: Increased damage" />
+            <Label Text="Description of the upgrade." />
 
-            <Label Text="In Stock"
-                   TextColor="Green" />
+            <Label Text="Upgrade 2" FontSize="24" />
+            <Label Text="Cost: 20 Wood" />
+            <Label Text="Effect: Increased speed" />
+            <Label Text="Description of the upgrade." />
 
-            <Label Text="Explore dungeons and fight monsters." />
-
-            <Entry x:Name="quantityEntry"
-                   Placeholder="Enter quantity"
-                   Keyboard="Numeric" />
-
-            <Button Text="Add to Cart"
-                    Clicked="OnAddToCartClicked" />
-
-            <Label x:Name="messageLabel" />
+            <Label Text="Upgrade 3" FontSize="24" />
+            <Label Text="Cost: 30 Wood" />
+            <Label Text="Effect: Increased health" />
+            <Label Text="Description of the upgrade." />
 
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>

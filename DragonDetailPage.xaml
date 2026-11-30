@@ -3,37 +3,28 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="PixelStore.DragonDetailPage"
-    Title="Dragon Legends">
+    Title="Trees">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout Padding="20" Spacing="20">
 
-            <Image Source="dragon.png"
-                   HeightRequest="200"
-                   Aspect="AspectFit" />
-
-            <Label Text="Dragon Legends"
-                   FontSize="28"
+            <Label Text="Trees"
+                   FontSize="30"
                    FontAttributes="Bold" />
 
-            <Label Text="$29.99"
-                   FontSize="22" />
+            <Label Text="Oak Tree" FontSize="24" />
+            <Label Text="Drops: Oak Wood" />
+            <Label Text="A common tree found in forests." />
 
-            <Label Text="Out of Stock"
-                   TextColor="Red" />
+            <Label Text="Lava Tree" FontSize="24" />
+            <Label Text="Drops: Lava Wood" />
+            <Label Text="A tree found in volcanic areas." />
 
-            <Label Text="Fight dragons and explore a fantasy world." />
-
-            <Entry x:Name="quantityEntry"
-                   Placeholder="Enter quantity"
-                   Keyboard="Numeric" />
-
-            <Button Text="Add to Cart"
-                    IsEnabled="False"
-                    Clicked="OnAddToCartClicked" />
-
-            <Label x:Name="messageLabel" />
+            <Label Text="Ice Tree" FontSize="24" />
+            <Label Text="Drops: Ice Wood" />
+            <Label Text="A tree found in frozen biomes." />
 
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>

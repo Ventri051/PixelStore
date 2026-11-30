@@ -1,24 +1,40 @@
-﻿namespace PixelStore
+﻿
+namespace PixelStore;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+    }
 
-        public MainPage()
-        {
-            InitializeComponent();
-        }
+    private async void OnWeaponsClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ShopPage));
+    }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
+    private async void OnEnemiesClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(CheckoutPage));
+    }
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+    private async void OnUpgradesClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(AdventureDetailPage));
+    }
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
-        }
+    private async void OnArmorClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(DungeonDetailPage));
+    }
+
+    private async void OnBiomesClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(SpaceDetailPage));
+    }
+
+    private async void OnTreesClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(DragonDetailPage));
     }
 }

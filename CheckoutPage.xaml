@@ -1,47 +1,33 @@
 <?xml version="1.0" encoding="utf-8" ?>
-    
-    <ContentPage
+<ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="PixelStore.CheckoutPage"
-    Title="Checkout">
+    Title="Enemies">
 
-    <Grid Padding="20" RowDefinitions="Auto,*,Auto,Auto,Auto" RowSpacing="20">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
 
-        <Label Grid.Row="0"
-               Text="Checkout"
-               FontSize="30"
-               FontAttributes="Bold" />
+            <Label Text="Enemies"
+                   FontSize="30"
+                   FontAttributes="Bold" />
 
-        <Grid Grid.Row="1">
-            <CollectionView x:Name="cartList">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Label Text="{Binding .}"
-                               FontSize="18"
-                               Padding="10" />
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+            <Label Text="Enemy 1" FontSize="24" />
+            <Label Text="Health: 100" />
+            <Label Text="Damage: 10" />
+            <Label Text="Description of the enemy." />
 
-            <Label x:Name="emptyLabel"
-                   Text="Your cart is empty."
-                   VerticalOptions="Center"
-                   HorizontalOptions="Center" />
-        </Grid>
+            <Label Text="Enemy 2" FontSize="24" />
+            <Label Text="Health: 150" />
+            <Label Text="Damage: 20" />
+            <Label Text="Description of the enemy." />
 
-        <Label Grid.Row="2"
-               x:Name="totalLabel"
-               Text="Total: $0.00"
-               FontSize="24"
-               FontAttributes="Bold" />
+            <Label Text="Enemy 3" FontSize="24" />
+            <Label Text="Health: 200" />
+            <Label Text="Damage: 30" />
+            <Label Text="Description of the enemy." />
 
-        <Button Grid.Row="3"
-                Text="Checkout"
-                Clicked="OnCheckoutClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
 
-        <Label Grid.Row="4"
-               x:Name="checkoutMessage" />
-
-    </Grid>
 </ContentPage>
