@@ -1,45 +1,18 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:PixelStore"
-    x:Class="PixelStore.ShopPage"
-    Title="Weapons">
-
-    <Grid Padding="20" RowDefinitions="Auto,*,Auto">
-
-        <Label Text="Weapons"
-               FontSize="30"
-               FontAttributes="Bold" />
-
-        <CollectionView Grid.Row="1"
-                        ItemsSource="{Binding Weapons}">
-
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PixelStore"
+             x:Class="PixelStore.ShopPage">
+    <Grid Padding="20" RowDefinitions="Auto,*" RowSpacing="12">
+        <Button Text="Add Item" Clicked="OnAddItem" />
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Items}"
+                        SelectionMode="Single" SelectionChanged="OnItemSelected">
+            <CollectionView.EmptyView>
+                <Label Text="No items in this category yet." />
+            </CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <local:WikiItemView />
-                </DataTemplate>
+                <DataTemplate><local:WikiItemView /></DataTemplate>
             </CollectionView.ItemTemplate>
-
         </CollectionView>
-
-        <VerticalStackLayout Grid.Row="2" Spacing="10">
-
-            <Entry x:Name="nameEntry"
-                   Placeholder="Weapon name" />
-
-            <Entry x:Name="damageEntry"
-                   Placeholder="Damage"
-                   Keyboard="Numeric" />
-
-            <Entry x:Name="descriptionEntry"
-                   Placeholder="Description" />
-
-            <Button Text="Add Weapon"
-                    Clicked="OnAddWeapon" />
-
-        </VerticalStackLayout>
-
     </Grid>
-
 </ContentPage>

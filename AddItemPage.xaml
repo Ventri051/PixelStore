@@ -1,0 +1,15 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PixelStore.AddItemPage"
+             Title="Add Item">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Picker x:Name="category" Title="Category" ItemsSource="{Binding Categories}" />
+            <Entry x:Name="name" Placeholder="Item name" MaxLength="80" />
+            <Entry x:Name="stats" Placeholder="Stats or effect" MaxLength="120" />
+            <Editor x:Name="description" Placeholder="Description" MaxLength="500" HeightRequest="100" />
+            <Picker x:Name="rarity" Title="Rarity" ItemsSource="{Binding Rarities}" />
+            <Button x:Name="save" Text="Save Item" Clicked="OnSave" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

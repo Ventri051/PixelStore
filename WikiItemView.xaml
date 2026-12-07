@@ -6,11 +6,7 @@
 
     <VerticalStackLayout Padding="10" Spacing="5">
 
-        <Image Source="{Binding Image}"
-               HeightRequest="100"
-               Aspect="AspectFit" />
-
-        <Label Text="{Binding Name}"
+<Label Text="{Binding Name}"
                FontSize="24"
                FontAttributes="Bold" />
 
