@@ -1,30 +1,41 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="PixelStore.DragonDetailPage"
-    Title="Trees">
-
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PixelStore.DragonDetailPage"
+             Title="Trees">
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="20">
+            <Label Text="Trees" FontSize="30" FontAttributes="Bold" />
 
-            <Label Text="Trees"
-                   FontSize="30"
-                   FontAttributes="Bold" />
+            <Grid ColumnDefinitions="80,*" ColumnSpacing="16">
+                <Image Source="oak_logs.png" WidthRequest="72" HeightRequest="72"
+                       Aspect="AspectFit" VerticalOptions="Center" />
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Oak Tree" FontSize="24" />
+                    <Label Text="Drops: Oak Wood" />
+                    <Label Text="A common tree found in forests." />
+                </VerticalStackLayout>
+            </Grid>
 
-            <Label Text="Oak Tree" FontSize="24" />
-            <Label Text="Drops: Oak Wood" />
-            <Label Text="A common tree found in forests." />
+            <Grid ColumnDefinitions="80,*" ColumnSpacing="16">
+                <Image Source="lava_logs.png" WidthRequest="72" HeightRequest="72"
+                       Aspect="AspectFit" VerticalOptions="Center" />
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Lava Tree" FontSize="24" />
+                    <Label Text="Drops: Lava Wood" />
+                    <Label Text="A tree found in volcanic areas." />
+                </VerticalStackLayout>
+            </Grid>
 
-            <Label Text="Lava Tree" FontSize="24" />
-            <Label Text="Drops: Lava Wood" />
-            <Label Text="A tree found in volcanic areas." />
-
-            <Label Text="Ice Tree" FontSize="24" />
-            <Label Text="Drops: Ice Wood" />
-            <Label Text="A tree found in frozen biomes." />
-
+            <Grid ColumnDefinitions="80,*" ColumnSpacing="16">
+                <Image Source="ice_logs.png" WidthRequest="72" HeightRequest="72"
+                       Aspect="AspectFit" VerticalOptions="Center" />
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Ice Tree" FontSize="24" />
+                    <Label Text="Drops: Ice Wood" />
+                    <Label Text="A tree found in frozen biomes." />
+                </VerticalStackLayout>
+            </Grid>
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>

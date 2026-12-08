@@ -25,6 +25,18 @@ internal sealed class WikiStore
                 items.AddRange(Read(Path.Combine(directory, "weapons.json")));
             }
 
+            // Older saves contain Oak and Lava without their sprite filenames.
+            var unillustratedAxes = items.Where(item => item is not null &&
+                item.Category == "Weapons" && string.IsNullOrEmpty(item.Image) &&
+                item.Name is "Oak Axe" or "Lava Axe").ToList();
+
+            if (unillustratedAxes.Count > 0 &&
+                !items.Any(item => item?.Category == "Weapons" && item.Name == "Ice Axe"))
+                items.Add(CreateIceAxe());
+
+            foreach (var axe in unillustratedAxes)
+                axe.Image = axe.Name == "Oak Axe" ? "oak_axe.png" : "lava_axe.png";
+
             foreach (var item in items)
             {
                 if (item is not null && item.Category is not null &&
@@ -66,10 +78,21 @@ internal sealed class WikiStore
         JsonSerializer.Deserialize<List<WikiItem>>(File.ReadAllText(file))
         ?? throw new JsonException("Expected a list of wiki items.");
 
+    private static WikiItem CreateIceAxe() => new()
+    {
+        Category = "Weapons",
+        Name = "Ice Axe",
+        Stats = "Type: Ice",
+        Description = "An axe made from frozen materials.",
+        Rarity = "Uncommon",
+        Image = "ice_axe.png"
+    };
+
     private static List<WikiItem> StarterItems() =>
     [
-        new() { Category = "Weapons", Name = "Oak Axe", Stats = "Damage: 5", Description = "A basic wooden axe.", Rarity = "Common" },
-        new() { Category = "Weapons", Name = "Lava Axe", Stats = "Damage: 12", Description = "An axe made from lava materials.", Rarity = "Rare" },
+        new() { Category = "Weapons", Name = "Oak Axe", Stats = "Damage: 5", Description = "A basic wooden axe.", Rarity = "Common", Image = "oak_axe.png" },
+        new() { Category = "Weapons", Name = "Lava Axe", Stats = "Damage: 12", Description = "An axe made from lava materials.", Rarity = "Rare", Image = "lava_axe.png" },
+        CreateIceAxe(),
         new() { Category = "Armor", Name = "Wood Armor", Stats = "Defense: 5", Description = "Basic armor made from wood.", Rarity = "Common" },
         new() { Category = "Armor", Name = "Ice Armor", Stats = "Defense: 10", Description = "Armor made from frozen materials.", Rarity = "Uncommon" },
         new() { Category = "Armor", Name = "Lava Armor", Stats = "Defense: 15", Description = "Armor made from volcanic materials.", Rarity = "Rare" },
@@ -77,3 +100,4 @@ internal sealed class WikiStore
         new() { Category = "Potions", Name = "Speed Potion", Stats = "Increases movement speed", Description = "Grants a temporary speed boost.", Rarity = "Uncommon" }
     ];
 }
+
