@@ -30,4 +30,5 @@ The original Weapons page could throw an exception when reading malformed JSON. 
 
 ## AI assistance
 
-I asked ChatGPT to inspect the existing wiki and help guide me to implemnet the missing item actions and adding the custom items. i made changes in MainPage.xaml, MainPage.xaml.cs, ShopPage.xaml, ShopPage.xaml.cs
+I asked ChatGPT to inspect the existing wiki and help guide me to implemnet the missing item actions and adding the custom items. i made changes in MainPage.xaml, MainPage.xaml.cs, ShopPage.xaml, ShopPage.xaml.cs. i have had minor help to all scripts
+
